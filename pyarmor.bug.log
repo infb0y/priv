@@ -1,0 +1,47 @@
+[BUG]: unterminated f-string literal (detected at line 78) (<frozen ui.fps>, line 78)
+
+## Command Line
+C:\python314\Scripts\pyarmor gen --output C:\Users\Administrator\Pictures\painel otimizar\_obfuscated --recursive C:\Users\Administrator\Pictures\painel otimizar\main.py C:\Users\Administrator\Pictures\painel otimizar\ui C:\Users\Administrator\Pictures\painel otimizar\modules C:\Users\Administrator\Pictures\painel otimizar\license
+
+## Environments
+Python 3.14.4
+Pyarmor 9.2.5 (trial), 000000, non-profits
+Platform windows.x86_64
+Native windows.amd64
+Home C:\Users\Administrator\.pyarmor
+
+## Traceback
+Traceback (most recent call last):
+  File "C:\Python314\Lib\site-packages\pyarmor\cli\__main__.py", line 804, in main
+    main_entry(sys.argv[1:])
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\pyarmor\cli\__main__.py", line 789, in main_entry
+    return args.func(ctx, args)
+           ~~~~~~~~~^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\pyarmor\cli\__main__.py", line 248, in cmd_gen
+    builder.process(options)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\pyarmor\cli\generate.py", line 190, in process
+    async_obfuscate_scripts(self, n) if n else self._obfuscate_scripts()
+                                               ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\site-packages\pyarmor\cli\generate.py", line 145, in _obfuscate_scripts
+    code = Pytransform3.generate_obfuscated_script(self.ctx, r)
+  File "C:\Python314\Lib\site-packages\pyarmor\cli\core\__init__.py", line 95, in generate_obfuscated_script
+    return m.generate_obfuscated_script(ctx, res)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "<maker>", line 728, in generate_obfuscated_script
+  File "C:\Python314\Lib\site-packages\pyarmor\cli\__init__.py", line 16, in process
+    return meth(self, res, *args, **kwargs)
+  File "<maker>", line 521, in process
+  File "C:\Python314\Lib\site-packages\pyarmor\cli\resource.py", line 156, in reparse
+    self.mtree = ast.parse(''.join(lines), self.frozenname, 'exec')
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\ast.py", line 46, in parse
+    return compile(source, filename, mode, flags,
+                   _feature_version=feature_version, optimize=optimize)
+  File "<frozen ui.fps>", line 78
+    rf"{_PROG}\Call of Duty\",
+    ^
+SyntaxError: unterminated f-string literal (detected at line 78)
+
+
